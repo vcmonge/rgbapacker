@@ -6,6 +6,7 @@ import type {
   OutputChannel,
 } from '../../shared/types';
 import { isAllowedByteInput, parseChannelValue } from './byteValidator';
+import { filterSourcesForMode } from './sourceFilter';
 
 export type ChannelRowMode = 'channel' | 'grayscale' | 'black' | 'white' | 'custom';
 
@@ -247,8 +248,9 @@ export function createChannelRowView(
       return;
     }
 
+    const compatibleSources = filterSourcesForMode(currentSources, nextMode);
     const existingSource = currentMapping.sourceId
-      ? currentSources.find((source) => source.sourceId === currentMapping.sourceId)
+      ? compatibleSources.find((source) => source.sourceId === currentMapping.sourceId)
       : undefined;
 
     if (nextMode === 'grayscale') {
@@ -284,9 +286,14 @@ export function createChannelRowView(
   }
 
   function handleSourceChange(): void {
+    if (uiMode !== 'channel' && uiMode !== 'grayscale') {
+      return;
+    }
+
     const nextSourceId = sourceSelect.value || null;
+    const compatibleSources = filterSourcesForMode(currentSources, uiMode);
     const selectedSource = nextSourceId
-      ? currentSources.find((source) => source.sourceId === nextSourceId)
+      ? compatibleSources.find((source) => source.sourceId === nextSourceId)
       : undefined;
 
     if (uiMode === 'grayscale') {
@@ -412,10 +419,14 @@ export function createChannelRowView(
     }
 
     modeSelect.value = uiMode;
-    renderSourceOptions(sources);
+    const compatibleSources =
+      uiMode === 'channel' || uiMode === 'grayscale'
+        ? filterSourcesForMode(sources, uiMode)
+        : [];
+    renderSourceOptions(compatibleSources);
 
     const selectedSource = mapping.sourceId
-      ? sources.find((source) => source.sourceId === mapping.sourceId)
+      ? compatibleSources.find((source) => source.sourceId === mapping.sourceId)
       : undefined;
 
     sourceSelect.value = selectedSource ? selectedSource.sourceId : '';
