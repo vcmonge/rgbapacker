@@ -1,0 +1,38 @@
+.export-panel {
+  flex-shrink: 0;
+}
+
+.export-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.export-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.export-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.export-input,
+.export-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.export-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.export-button {
+  min-width: 150px;
+}

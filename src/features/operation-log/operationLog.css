@@ -1,0 +1,56 @@
+.operation-log-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.operation-log-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 8px 12px 12px;
+}
+
+.operation-log-console {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 8px 10px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  list-style: none;
+  user-select: text;
+}
+
+.operation-log-entry {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.operation-log-entry + .operation-log-entry {
+  margin-top: 2px;
+}
+
+.operation-log-timestamp {
+  color: var(--text-muted);
+}
+
+.operation-log-entry--info {
+  color: var(--text-primary);
+}
+
+.operation-log-entry--warning {
+  color: #e3b341;
+}
+
+.operation-log-entry--error {
+  color: var(--error);
+}
