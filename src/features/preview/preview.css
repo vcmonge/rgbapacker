@@ -5,10 +5,9 @@
 .preview-tabs {
   display: flex;
   align-items: stretch;
-  gap: var(--space-75);
-  padding: 0 var(--space-300);
+  gap: var(--space-100);
+  padding: 0 var(--space-400);
   border-bottom: 1px solid var(--border);
-  background-color: var(--bg-panel);
   overflow-x: auto;
   scrollbar-width: none;
   flex-shrink: 0;
@@ -20,14 +19,14 @@
 
 .preview-tab {
   position: relative;
-  min-height: 36px;
-  padding: 0 var(--space-200);
+  min-height: 32px;
+  padding: 0 var(--space-75);
   background-color: transparent;
   border: none;
-  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
-  color: var(--text-secondary);
+  border-radius: 0;
+  color: var(--text-muted);
   font-size: var(--font-size-md);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -35,27 +34,27 @@
 .preview-tab::after {
   content: '';
   position: absolute;
-  left: var(--space-75);
-  right: var(--space-75);
+  left: 0;
+  right: 0;
   bottom: 0;
-  height: 2px;
-  border-radius: 2px 2px 0 0;
+  height: 1.5px;
   background-color: transparent;
   transition: background-color var(--transition-fast);
 }
 
 .preview-tab:hover:not(:disabled) {
-  background-color: var(--bg-hover);
+  background-color: transparent;
   border-color: transparent;
-  color: var(--text-heading);
+  color: var(--text-primary);
 }
 
 .preview-tab:active:not(:disabled) {
-  background-color: var(--bg-active);
+  background-color: transparent;
 }
 
 .preview-tab.is-active {
   color: var(--text-heading);
+  font-weight: 600;
 }
 
 .preview-tab.is-active::after {
@@ -69,14 +68,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-300);
+  padding: var(--space-400);
   overflow: hidden;
   background-color: var(--bg-pasteboard);
   background-image:
-    linear-gradient(45deg, #1c1c1c 25%, transparent 25%),
-    linear-gradient(-45deg, #1c1c1c 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #1c1c1c 75%),
-    linear-gradient(-45deg, transparent 75%, #1c1c1c 75%);
+    linear-gradient(45deg, #141416 25%, transparent 25%),
+    linear-gradient(-45deg, #141416 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #141416 75%),
+    linear-gradient(-45deg, transparent 75%, #141416 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
@@ -89,7 +88,7 @@
   height: auto;
   object-fit: contain;
   image-rendering: pixelated;
-  border: 1px solid var(--border-control);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: var(--shadow-canvas);
 }
 
@@ -113,17 +112,17 @@
 
 @media (max-width: 640px), (pointer: coarse) {
   .preview-tab {
-    min-height: 40px;
+    min-height: 38px;
   }
 }
 
 @media (max-width: 640px) {
   .preview-tabs {
-    padding: 0 var(--space-200);
+    padding: 0 var(--space-300);
   }
 
   .preview-stage {
     min-height: 260px;
-    padding: var(--space-200);
+    padding: var(--space-300);
   }
 }

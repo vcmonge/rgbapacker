@@ -1,8 +1,8 @@
 .channel-mapping-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
-  padding: var(--space-200) var(--space-300) var(--space-300);
+  gap: var(--space-100);
+  padding: var(--space-75) var(--space-400) var(--space-300);
 }
 
 .channel-row {
@@ -16,19 +16,18 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-100);
-  min-width: 42px;
+  min-width: 34px;
   font-size: var(--font-size-md);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-heading);
   flex-shrink: 0;
 }
 
 .channel-indicator {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
 .channel-indicator--R {
@@ -57,23 +56,23 @@
 }
 
 .channel-mode-select {
-  min-width: 152px;
+  min-width: 146px;
   flex: 0 0 auto;
 }
 
 .channel-source-select {
-  flex: 1 1 160px;
+  flex: 1 1 150px;
   min-width: 120px;
   max-width: 100%;
 }
 
 .channel-source-channel-select {
-  width: 74px;
+  width: 68px;
   flex: 0 0 auto;
 }
 
 .channel-custom-input {
-  width: 100px;
+  width: 92px;
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -81,7 +80,7 @@
 
 @media (max-width: 640px) {
   .channel-mapping-list {
-    padding: var(--space-200);
+    padding: var(--space-75) var(--space-300) var(--space-300);
     gap: var(--space-200);
   }
 
@@ -101,7 +100,7 @@
   }
 
   .channel-mode-select {
-    flex: 1 1 160px;
+    flex: 1 1 150px;
   }
 
   .channel-source-select {
@@ -109,6 +108,6 @@
   }
 
   .channel-custom-input {
-    flex: 1 1 100px;
+    flex: 1 1 92px;
   }
 }

@@ -5,20 +5,20 @@
 .export-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
-  padding: var(--space-200) var(--space-300) var(--space-300);
+  gap: var(--space-100);
+  padding: var(--space-75) var(--space-400) var(--space-300);
 }
 
 .export-row {
   display: grid;
-  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-columns: 76px minmax(0, 1fr);
   align-items: center;
   gap: var(--space-200);
 }
 
 .export-label {
   font-size: var(--font-size-md);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-secondary);
 }
 
@@ -31,16 +31,16 @@
 .export-actions {
   display: flex;
   justify-content: flex-end;
-  padding-top: var(--space-75);
+  padding-top: var(--space-100);
 }
 
 .export-button {
-  min-width: 160px;
+  min-width: 148px;
 }
 
 @media (max-width: 640px) {
   .export-body {
-    padding: var(--space-200);
+    padding: var(--space-75) var(--space-300) var(--space-300);
   }
 
   .export-row {

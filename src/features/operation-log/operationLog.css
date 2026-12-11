@@ -10,7 +10,7 @@
   flex-direction: column;
   flex: 1 1 0;
   min-height: 0;
-  padding: var(--space-200) var(--space-300) var(--space-300);
+  padding: var(--space-75) var(--space-400) var(--space-300);
 }
 
 .operation-log-console {
@@ -18,14 +18,14 @@
   min-height: 0;
   overflow-y: auto;
   overflow-x: auto;
-  padding: var(--space-200);
-  background-color: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  line-height: 1.55;
-  color: var(--text-primary);
+  line-height: 1.6;
+  color: var(--text-secondary);
   list-style: none;
   user-select: text;
 }
@@ -36,7 +36,7 @@
 }
 
 .operation-log-entry + .operation-log-entry {
-  margin-top: var(--space-75);
+  margin-top: var(--space-50);
 }
 
 .operation-log-timestamp {
@@ -45,7 +45,7 @@
 }
 
 .operation-log-entry--info {
-  color: var(--text-primary);
+  color: var(--text-secondary);
 }
 
 .operation-log-entry--warning {
@@ -58,13 +58,13 @@
 
 @media (max-width: 1024px) {
   .operation-log-console {
-    min-height: 160px;
-    max-height: 240px;
+    min-height: 140px;
+    max-height: 220px;
   }
 }
 
 @media (max-width: 640px) {
   .operation-log-body {
-    padding: var(--space-200);
+    padding: var(--space-75) var(--space-300) var(--space-300);
   }
 }
