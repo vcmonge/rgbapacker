@@ -1,0 +1,78 @@
+.channel-mapping-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.channel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.channel-row-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 34px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.channel-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.channel-indicator--R {
+  background-color: var(--channel-r);
+}
+
+.channel-indicator--G {
+  background-color: var(--channel-g);
+}
+
+.channel-indicator--B {
+  background-color: var(--channel-b);
+}
+
+.channel-indicator--A {
+  background-color: var(--channel-a);
+}
+
+.channel-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.channel-mode-select {
+  min-width: 145px;
+  flex: 0 0 auto;
+}
+
+.channel-source-select {
+  flex: 1 1 160px;
+  min-width: 120px;
+  max-width: 100%;
+}
+
+.channel-source-channel-select {
+  width: 64px;
+  flex: 0 0 auto;
+}
+
+.channel-custom-input {
+  width: 92px;
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+}
