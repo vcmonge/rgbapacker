@@ -1,9 +1,39 @@
 import type { WorkerClient } from '../../app/workerClient';
-import { DEBOUNCE_MS } from '../../shared/constants';
+import { DEBOUNCE_MS, OUTPUT_CHANNELS } from '../../shared/constants';
 import type { AppStore } from '../../shared/store/appStore';
+import type { ChannelMappings, ImageSourceMeta } from '../../shared/types';
 
 export interface PreviewController {
   destroy(): void;
+}
+
+function hasAnyAssignedChannel(
+  mappings: ChannelMappings,
+  sources: readonly ImageSourceMeta[],
+): boolean {
+  for (const channel of OUTPUT_CHANNELS) {
+    const mapping = mappings[channel];
+    if (mapping.sourceType === 'constant') {
+      if (
+        mapping.constant !== null &&
+        Number.isInteger(mapping.constant) &&
+        mapping.constant >= 0 &&
+        mapping.constant <= 255
+      ) {
+        return true;
+      }
+      continue;
+    }
+
+    if (
+      mapping.sourceId !== null &&
+      sources.some((source) => source.sourceId === mapping.sourceId)
+    ) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 export function createPreviewController(
@@ -27,7 +57,7 @@ export function createPreviewController(
     }
 
     const currentState = store.getState();
-    if (currentState.sources.length === 0) {
+    if (!hasAnyAssignedChannel(currentState.mappings, currentState.sources)) {
       store.setPreviewEmpty();
       return;
     }
@@ -81,7 +111,7 @@ export function createPreviewController(
 
   function handleInputsChanged(): void {
     const state = store.getState();
-    if (state.sources.length === 0) {
+    if (!hasAnyAssignedChannel(state.mappings, state.sources)) {
       cancelPendingTimer();
       requestGeneration += 1;
       store.setPreviewEmpty();
@@ -99,7 +129,8 @@ export function createPreviewController(
     handleInputsChanged();
   });
 
-  if (store.getState().sources.length > 0) {
+  const initialState = store.getState();
+  if (hasAnyAssignedChannel(initialState.mappings, initialState.sources)) {
     schedulePreviewBuild();
   }
 

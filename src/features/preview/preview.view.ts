@@ -136,7 +136,7 @@ export function createPreviewView(store: AppStore): PreviewView {
 
     const plane = getActivePlane(preview);
     if (!plane) {
-      showMessage('Not available');
+      showMessage('No preview');
       return;
     }
 

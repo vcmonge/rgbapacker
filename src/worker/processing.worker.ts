@@ -74,13 +74,12 @@ async function handleBuildPreview(
     });
 
     const { planes } = preview;
-    const transferables: Transferable[] = [
-      planes.result.buffer,
-      planes.R.buffer,
-      planes.G.buffer,
-      planes.B.buffer,
-      ...(planes.A ? [planes.A.buffer] : []),
-    ];
+    const transferables: Transferable[] = [];
+    for (const plane of [planes.result, planes.R, planes.G, planes.B, planes.A]) {
+      if (plane) {
+        transferables.push(plane.buffer);
+      }
+    }
 
     workerScope.postMessage(
       {

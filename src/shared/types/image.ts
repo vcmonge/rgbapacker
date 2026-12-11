@@ -37,10 +37,10 @@ export interface PackedImage {
 }
 
 export interface PreviewPlanes {
-  result: Uint8ClampedArray<ArrayBuffer>;
-  R: Uint8ClampedArray<ArrayBuffer>;
-  G: Uint8ClampedArray<ArrayBuffer>;
-  B: Uint8ClampedArray<ArrayBuffer>;
+  result?: Uint8ClampedArray<ArrayBuffer>;
+  R?: Uint8ClampedArray<ArrayBuffer>;
+  G?: Uint8ClampedArray<ArrayBuffer>;
+  B?: Uint8ClampedArray<ArrayBuffer>;
   A?: Uint8ClampedArray<ArrayBuffer>;
 }
 
