@@ -5,34 +5,61 @@
 .preview-tabs {
   display: flex;
   align-items: stretch;
-  gap: 2px;
-  padding: 0 8px;
+  gap: var(--space-75);
+  padding: 0 var(--space-300);
   border-bottom: 1px solid var(--border);
   background-color: var(--bg-panel);
+  overflow-x: auto;
+  scrollbar-width: none;
   flex-shrink: 0;
+}
+
+.preview-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .preview-tab {
   position: relative;
-  padding: 7px 12px;
+  min-height: 36px;
+  padding: 0 var(--space-200);
   background-color: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-md);
+  font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.preview-tab::after {
+  content: '';
+  position: absolute;
+  left: var(--space-75);
+  right: var(--space-75);
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: transparent;
+  transition: background-color var(--transition-fast);
 }
 
 .preview-tab:hover:not(:disabled) {
   background-color: var(--bg-hover);
-  color: var(--text-primary);
+  border-color: transparent;
+  color: var(--text-heading);
+}
+
+.preview-tab:active:not(:disabled) {
+  background-color: var(--bg-active);
 }
 
 .preview-tab.is-active {
-  color: var(--text-primary);
-  border-bottom-color: var(--accent);
+  color: var(--text-heading);
+}
+
+.preview-tab.is-active::after {
+  background-color: var(--accent-hover);
 }
 
 .preview-stage {
@@ -42,14 +69,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: var(--space-300);
   overflow: hidden;
-  background-color: var(--bg-input);
+  background-color: var(--bg-pasteboard);
   background-image:
-    linear-gradient(45deg, #171a1f 25%, transparent 25%),
-    linear-gradient(-45deg, #171a1f 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #171a1f 75%),
-    linear-gradient(-45deg, transparent 75%, #171a1f 75%);
+    linear-gradient(45deg, #1c1c1c 25%, transparent 25%),
+    linear-gradient(-45deg, #1c1c1c 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1c1c1c 75%),
+    linear-gradient(-45deg, transparent 75%, #1c1c1c 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
@@ -62,17 +89,41 @@
   height: auto;
   object-fit: contain;
   image-rendering: pixelated;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
+  box-shadow: var(--shadow-canvas);
 }
 
 .preview-message {
   max-width: 100%;
-  padding: 16px;
+  padding: var(--space-300);
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   text-align: center;
   white-space: pre-line;
   word-break: break-word;
   user-select: text;
+}
+
+@media (max-width: 1024px) {
+  .preview-stage {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .preview-tab {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .preview-tabs {
+    padding: 0 var(--space-200);
+  }
+
+  .preview-stage {
+    min-height: 260px;
+    padding: var(--space-200);
+  }
 }

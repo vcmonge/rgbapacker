@@ -1,37 +1,51 @@
 .app-shell {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(340px, 1.05fr) minmax(380px, 1fr);
   height: 100vh;
-  gap: 12px;
-  padding: 12px;
+  height: 100dvh;
+  gap: var(--space-300);
+  padding: var(--space-300);
   overflow: hidden;
+  background-color: var(--bg-app);
 }
 
 .app-column {
   display: grid;
-  gap: 12px;
+  gap: var(--space-300);
   min-height: 0;
   min-width: 0;
 }
 
 .app-column--left {
-  grid-template-rows: 1fr 2fr;
+  grid-template-rows: minmax(200px, 1fr) minmax(280px, 2fr);
 }
 
 .app-column--right {
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto minmax(160px, 1fr);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .app-shell {
     grid-template-columns: 1fr;
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow: visible;
   }
 
   .app-column--left,
   .app-column--right {
     grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    gap: var(--space-200);
+    padding: var(--space-100);
+  }
+
+  .app-column {
+    gap: var(--space-200);
   }
 }
