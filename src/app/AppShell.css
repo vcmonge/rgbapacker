@@ -1,0 +1,37 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.app-column {
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.app-column--left {
+  grid-template-rows: 1fr 2fr;
+}
+
+.app-column--right {
+  grid-template-rows: auto auto 1fr;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .app-column--left,
+  .app-column--right {
+    grid-template-rows: auto;
+  }
+}
