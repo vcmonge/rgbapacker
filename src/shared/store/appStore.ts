@@ -38,6 +38,7 @@ export interface AppStore {
   subscribe(listener: AppStoreListener): () => void;
   addSource(meta: ImageSourceMeta): void;
   removeSource(sourceId: string): void;
+  clearAll(): void;
   selectSource(sourceId: string | null): void;
   setChannelMapping(channel: OutputChannel, mapping: ChannelMapping): void;
   setExportFilename(filename: string): void;
@@ -53,6 +54,37 @@ const TRAILING_EXTENSION_PATTERN = /\.[^./\\]+$/;
 
 export function deriveIncludeAlpha(mappings: ChannelMappings): boolean {
   return mappings.A.sourceType === 'constant' || Boolean(mappings.A.sourceId);
+}
+
+export function hasClearableState(state: AppState): boolean {
+  if (state.sources.length > 0 || state.selectedSourceId !== null) {
+    return true;
+  }
+
+  for (const channel of OUTPUT_CHANNELS) {
+    const mapping = state.mappings[channel];
+    if (
+      mapping.sourceType !== 'channel' ||
+      mapping.sourceId !== null ||
+      mapping.sourceChannel !== null ||
+      mapping.constant !== null
+    ) {
+      return true;
+    }
+  }
+
+  if (
+    state.exportSettings.filename !== DEFAULT_EXPORT_FILENAME ||
+    state.exportSettings.format !== 'PNG'
+  ) {
+    return true;
+  }
+
+  if (state.preview.status !== 'empty') {
+    return true;
+  }
+
+  return state.logs.length > 0;
 }
 
 export function normalizeFilenameExtension(filename: string, format: ExportFormat): string {
@@ -186,6 +218,14 @@ export function createAppStore(): AppStore {
         mappings: finalMappings,
         exportSettings: nextExportSettings,
       });
+    },
+
+    clearAll(): void {
+      if (!hasClearableState(state)) {
+        return;
+      }
+
+      setState(createInitialState());
     },
 
     selectSource(sourceId: string | null): void {

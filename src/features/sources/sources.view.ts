@@ -3,7 +3,11 @@ import './sources.css';
 import type { WorkerClient } from '../../app/workerClient';
 import { ACCEPT_EXTENSIONS } from '../../shared/constants';
 import { clearElement, el } from '../../shared/dom/elements';
-import type { AppState, AppStore } from '../../shared/store/appStore';
+import {
+  hasClearableState,
+  type AppState,
+  type AppStore,
+} from '../../shared/store/appStore';
 import {
   createSourceId,
   formatSourceMetadata,
@@ -29,6 +33,7 @@ export function createSourcesView(
 ): SourcesViewHandle {
   let destroyed = false;
   let windowDragDepth = 0;
+  let clearGeneration = 0;
 
   const listElement = el('ul', {
     className: 'sources-list',
@@ -57,13 +62,19 @@ export function createSourcesView(
   const addButton = el('button', { type: 'button' }, 'Add images');
   const removeButton = el(
     'button',
-    { type: 'button', disabled: true },
+    { type: 'button', disabled: true, hidden: true },
     'Remove selected',
+  );
+  const clearAllButton = el(
+    'button',
+    { type: 'button', disabled: true },
+    'Clear all',
   );
 
   const actionsRow = el('div', { className: 'sources-actions' }, [
     addButton,
     removeButton,
+    clearAllButton,
     fileInput,
   ]);
 
@@ -86,8 +97,9 @@ export function createSourcesView(
   };
 
   const handleFiles = async (files: readonly File[]): Promise<void> => {
+    const generation = clearGeneration;
     for (const file of files) {
-      if (destroyed) {
+      if (destroyed || generation !== clearGeneration) {
         return;
       }
 
@@ -99,7 +111,7 @@ export function createSourcesView(
       const sourceId = createSourceId();
       try {
         const meta = await workerClient.loadSource(file, sourceId);
-        if (destroyed) {
+        if (destroyed || generation !== clearGeneration) {
           workerClient.removeSource(sourceId);
           return;
         }
@@ -116,7 +128,7 @@ export function createSourcesView(
           store.appendLog('warning', `Warning: ${meta.name}: ${warning}`);
         }
       } catch (error) {
-        if (destroyed) {
+        if (destroyed || generation !== clearGeneration) {
           return;
         }
         const message = error instanceof Error ? error.message : String(error);
@@ -154,6 +166,16 @@ export function createSourcesView(
     workerClient.removeSource(selectedSourceId);
     store.removeSource(selectedSourceId);
     store.appendLog('info', `Removed: ${meta.name}`);
+  };
+
+  const handleClearAllClick = (): void => {
+    if (!hasClearableState(store.getState())) {
+      return;
+    }
+
+    clearGeneration += 1;
+    workerClient.clearSources();
+    store.clearAll();
   };
 
   const handleListClick = (event: MouseEvent): void => {
@@ -280,12 +302,18 @@ export function createSourcesView(
       listElement.appendChild(item);
     }
 
-    removeButton.disabled = state.selectedSourceId === null;
+    const hasSelectedSource =
+      state.selectedSourceId !== null &&
+      state.sources.some((source) => source.sourceId === state.selectedSourceId);
+    removeButton.hidden = !hasSelectedSource;
+    removeButton.disabled = !hasSelectedSource;
+    clearAllButton.disabled = !hasClearableState(state);
   };
 
   addButton.addEventListener('click', handleAddClick);
   fileInput.addEventListener('change', handleFileInputChange);
   removeButton.addEventListener('click', handleRemoveClick);
+  clearAllButton.addEventListener('click', handleClearAllClick);
   listElement.addEventListener('click', handleListClick);
   listElement.addEventListener('keydown', handleListKeyDown);
 
@@ -299,11 +327,22 @@ export function createSourcesView(
   window.addEventListener('drop', handleWindowDrop);
 
   const unsubscribe = store.subscribe((state, prevState) => {
-    if (
+    const sourcesOrSelectionChanged =
       state.sources !== prevState.sources ||
-      state.selectedSourceId !== prevState.selectedSourceId
-    ) {
+      state.selectedSourceId !== prevState.selectedSourceId;
+
+    if (sourcesOrSelectionChanged) {
       render(state);
+      return;
+    }
+
+    if (
+      state.mappings !== prevState.mappings ||
+      state.exportSettings !== prevState.exportSettings ||
+      state.preview !== prevState.preview ||
+      state.logs !== prevState.logs
+    ) {
+      clearAllButton.disabled = !hasClearableState(state);
     }
   });
 
@@ -318,6 +357,7 @@ export function createSourcesView(
       addButton.removeEventListener('click', handleAddClick);
       fileInput.removeEventListener('change', handleFileInputChange);
       removeButton.removeEventListener('click', handleRemoveClick);
+      clearAllButton.removeEventListener('click', handleClearAllClick);
       listElement.removeEventListener('click', handleListClick);
       listElement.removeEventListener('keydown', handleListKeyDown);
 

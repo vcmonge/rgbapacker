@@ -434,6 +434,8 @@ export function createChannelRowView(
 
     if (mapping.sourceChannel) {
       lastSelectedSourceChannel = mapping.sourceChannel;
+    } else if (sources.length === 0) {
+      lastSelectedSourceChannel = null;
     }
 
     modeSelect.value = uiMode;
@@ -476,6 +478,12 @@ export function createChannelRowView(
         }
         customInput.removeAttribute('aria-invalid');
       }
+    } else if (mapping.constant === null) {
+      if (customInput.value !== '') {
+        customInput.value = '';
+      }
+      lastValidCustomInput = '';
+      customInput.removeAttribute('aria-invalid');
     }
 
     updateVisibility();

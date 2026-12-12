@@ -17,6 +17,9 @@ export type WorkerRequest =
       sourceId: string;
     }
   | {
+      type: 'CLEAR_SOURCES';
+    }
+  | {
       type: 'BUILD_PREVIEW';
       requestId: number;
       mappings: ChannelMappings;

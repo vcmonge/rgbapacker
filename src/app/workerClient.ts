@@ -76,6 +76,24 @@ export class WorkerClient {
     this.postRequest(request);
   }
 
+  public clearSources(): void {
+    if (this.disposed) {
+      return;
+    }
+
+    this.latestPreviewRequestId = this.allocateRequestId();
+    for (const [pendingId, pending] of this.pendingPreviews) {
+      pending.resolve({ kind: 'stale' });
+      this.pendingPreviews.delete(pendingId);
+    }
+
+    const request: WorkerRequest = {
+      type: 'CLEAR_SOURCES',
+    };
+
+    this.postRequest(request);
+  }
+
   public buildPreview(
     mappings: ChannelMappings,
     includeAlpha: boolean,

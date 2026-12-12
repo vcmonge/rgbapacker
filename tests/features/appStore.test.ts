@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createAppStore, deriveIncludeAlpha } from '../../src/shared/store/appStore';
+import {
+  createAppStore,
+  deriveIncludeAlpha,
+  hasClearableState,
+} from '../../src/shared/store/appStore';
 import type { ChannelMapping, ChannelMappings, ImageSourceMeta } from '../../src/shared/types';
 
 function makeSource(overrides: Partial<ImageSourceMeta> = {}): ImageSourceMeta {
@@ -260,6 +264,99 @@ describe('appStore', () => {
         message: 'Warning: metallic.png is already loaded.',
       });
       expect(logs[1]?.timestamp).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    });
+
+    it('detects clearable state and resets sources, mappings, export settings, preview, and logs', () => {
+      const store = createAppStore();
+      expect(hasClearableState(store.getState())).toBe(false);
+
+      // No-op when already in clean initial state
+      const listener = vi.fn();
+      store.subscribe(listener);
+      store.clearAll();
+      expect(listener).not.toHaveBeenCalled();
+
+      const source = makeSource({ sourceId: 'src-clear' });
+      store.addSource(source);
+      store.selectSource('src-clear');
+      store.setChannelMapping('R', {
+        outputChannel: 'R',
+        sourceType: 'channel',
+        sourceId: 'src-clear',
+        sourceChannel: 'R',
+        constant: null,
+      });
+      store.setChannelMapping('G', {
+        outputChannel: 'G',
+        sourceType: 'constant',
+        sourceId: null,
+        sourceChannel: null,
+        constant: 128,
+      });
+      store.setChannelMapping('A', {
+        outputChannel: 'A',
+        sourceType: 'constant',
+        sourceId: null,
+        sourceChannel: null,
+        constant: 255,
+      });
+      store.setExportFilename('custom_output.tga');
+      store.setPreviewPending('Waiting for channel B');
+      store.appendLog('info', 'Loaded: metallic.png');
+
+      expect(hasClearableState(store.getState())).toBe(true);
+      expect(store.getIncludeAlpha()).toBe(true);
+
+      store.clearAll();
+
+      const cleared = store.getState();
+      expect(hasClearableState(cleared)).toBe(false);
+      expect(store.getIncludeAlpha()).toBe(false);
+      expect(cleared.sources).toEqual([]);
+      expect(cleared.selectedSourceId).toBeNull();
+      expect(cleared.mappings).toEqual({
+        R: {
+          outputChannel: 'R',
+          sourceType: 'channel',
+          sourceId: null,
+          sourceChannel: null,
+          constant: null,
+        },
+        G: {
+          outputChannel: 'G',
+          sourceType: 'channel',
+          sourceId: null,
+          sourceChannel: null,
+          constant: null,
+        },
+        B: {
+          outputChannel: 'B',
+          sourceType: 'channel',
+          sourceId: null,
+          sourceChannel: null,
+          constant: null,
+        },
+        A: {
+          outputChannel: 'A',
+          sourceType: 'channel',
+          sourceId: null,
+          sourceChannel: null,
+          constant: null,
+        },
+      });
+      expect(cleared.exportSettings).toEqual({
+        filename: 'packed_texture.png',
+        format: 'PNG',
+      });
+      expect(cleared.preview).toEqual({ status: 'empty' });
+      expect(cleared.logs).toEqual([]);
+
+      // Logs alone also count as clearable state
+      store.appendLog('warning', 'Warning: invalid file');
+      expect(hasClearableState(store.getState())).toBe(true);
+      store.clearAll();
+      expect(store.getState().logs).toEqual([]);
+      expect(hasClearableState(store.getState())).toBe(false);
     });
   });
 });

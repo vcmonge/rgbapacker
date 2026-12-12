@@ -156,6 +156,9 @@ async function handleMessage(request: WorkerRequest): Promise<void> {
     case 'REMOVE_SOURCE':
       sourceRegistry.delete(request.sourceId);
       return;
+    case 'CLEAR_SOURCES':
+      sourceRegistry.clear();
+      return;
     case 'BUILD_PREVIEW':
       await handleBuildPreview(request);
       return;
