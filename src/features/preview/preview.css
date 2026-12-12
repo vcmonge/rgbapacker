@@ -42,10 +42,26 @@
   transition: background-color var(--transition-fast);
 }
 
+.preview-tab[data-tab='R'] {
+  --tab-accent: var(--channel-r);
+}
+
+.preview-tab[data-tab='G'] {
+  --tab-accent: var(--channel-g);
+}
+
+.preview-tab[data-tab='B'] {
+  --tab-accent: var(--channel-b);
+}
+
+.preview-tab[data-tab='A'] {
+  --tab-accent: #ffffff;
+}
+
 .preview-tab:hover:not(:disabled) {
   background-color: transparent;
   border-color: transparent;
-  color: var(--text-primary);
+  color: var(--tab-accent, var(--text-primary));
 }
 
 .preview-tab:active:not(:disabled) {
@@ -53,12 +69,12 @@
 }
 
 .preview-tab.is-active {
-  color: var(--text-heading);
+  color: var(--tab-accent, var(--text-heading));
   font-weight: 600;
 }
 
 .preview-tab.is-active::after {
-  background-color: var(--accent-hover);
+  background-color: var(--tab-accent, var(--accent-hover));
 }
 
 .preview-stage {

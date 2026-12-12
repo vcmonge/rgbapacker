@@ -69,6 +69,58 @@
 .channel-source-channel-select {
   width: 68px;
   flex: 0 0 auto;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.channel-source-channel-select[data-source-channel='R'] {
+  --channel-accent: var(--channel-r);
+}
+
+.channel-source-channel-select[data-source-channel='G'] {
+  --channel-accent: var(--channel-g);
+}
+
+.channel-source-channel-select[data-source-channel='B'] {
+  --channel-accent: var(--channel-b);
+}
+
+.channel-source-channel-select[data-source-channel='A'] {
+  --channel-accent: #ffffff;
+}
+
+.channel-source-channel-select[data-source-channel]:not(:disabled) {
+  color: var(--channel-accent);
+  font-weight: 600;
+  border-color: color-mix(in srgb, var(--channel-accent) 40%, var(--border-control));
+}
+
+.channel-source-channel-select[data-source-channel]:hover:not(:disabled) {
+  color: var(--channel-accent);
+  border-color: var(--channel-accent);
+}
+
+.channel-source-channel-select[data-source-channel]:focus-visible {
+  border-color: var(--channel-accent);
+  outline-color: var(--channel-accent);
+}
+
+.channel-source-channel-select option[value='R'] {
+  color: var(--channel-r);
+}
+
+.channel-source-channel-select option[value='G'] {
+  color: var(--channel-g);
+}
+
+.channel-source-channel-select option[value='B'] {
+  color: var(--channel-b);
+}
+
+.channel-source-channel-select option[value='A'] {
+  color: #ffffff;
 }
 
 .channel-custom-input {

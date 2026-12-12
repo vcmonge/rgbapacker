@@ -187,6 +187,22 @@ export function createChannelRowView(
     sourceChannelSelect.disabled = false;
   }
 
+  function updateSourceChannelAccent(): void {
+    const selectedChannel = sourceChannelSelect.value;
+    if (
+      uiMode === 'channel' &&
+      !sourceChannelSelect.disabled &&
+      (selectedChannel === 'R' ||
+        selectedChannel === 'G' ||
+        selectedChannel === 'B' ||
+        selectedChannel === 'A')
+    ) {
+      sourceChannelSelect.dataset.sourceChannel = selectedChannel;
+    } else {
+      delete sourceChannelSelect.dataset.sourceChannel;
+    }
+  }
+
   function updateVisibility(): void {
     const showSource = uiMode === 'channel' || uiMode === 'grayscale';
     const showSourceChannel = uiMode === 'channel';
@@ -195,6 +211,7 @@ export function createChannelRowView(
     sourceSelect.hidden = !showSource;
     sourceChannelSelect.hidden = !showSourceChannel;
     customInput.hidden = !showCustomInput;
+    updateSourceChannelAccent();
   }
 
   function handleModeChange(): void {
@@ -341,6 +358,7 @@ export function createChannelRowView(
     if (nextSourceChannel) {
       lastSelectedSourceChannel = nextSourceChannel;
     }
+    updateSourceChannelAccent();
 
     onMappingChange(channel, {
       outputChannel: channel,
